@@ -1,0 +1,26 @@
+# NG Studio
+
+> Estúdio brasileiro de criação de sites sob medida e identidade visual criado pelo casal Marcio Lima (sites) e Matilde Mestre (identidade visual). Atende empresas de todo o Brasil, com contato pelo WhatsApp.
+
+## Serviços
+- Site sob medida: texto, design, vídeo comandado pela rolagem, 3D, SEO e WhatsApp integrado.
+- Identidade visual: logo, cores, fontes e aplicações (Matilde Mestre).
+- Site e identidade juntos.
+
+## Trabalhos publicados
+- [Melitta, página de vendas (conceito não oficial, sem vínculo com a marca)](https://cc-ngstudio.github.io/melitta-conceito/)
+- [Luxo Interiores (projeto conceitual)](https://cc-ngstudio.github.io/luxo-interiores/)
+- [Biba's Sorveteria (projeto conceitual)](https://cc-ngstudio.github.io/bibas-sorveteria/)
+- [Ferraritech (projeto conceitual)](https://cc-ngstudio.github.io/ferraritech/)
+- [Matilde Mestre, portfólio da cofundadora da NG](https://matildemestre.cc/)
+
+## Contato
+- WhatsApp: +55 11 92517-5306 (https://wa.me/5511925175306)
+
+## Perguntas frequentes
+- Vocês atendem a minha cidade? Sim. Atendemos empresas de todo o Brasil, com tudo feito online: a conversa, a aprovação e a entrega.
+- Quanto custa um site? Depende do tamanho e do que ele precisa ter. Conte sobre a sua empresa no WhatsApp e mandamos um orçamento sem compromisso.
+- O site funciona bem no celular? Sim. Cada site é testado no celular e no computador, com imagens e vídeos comprimidos para abrir rápido.
+- Vocês também criam o logo e a identidade visual? Sim. As identidades são criadas pela Matilde Mestre, designer e cofundadora da NG. Dá para fazer só a identidade, só o site ou os dois juntos.
+- O site vai aparecer no Google? Ele sai pronto para isso: título, descrição, dados estruturados e mapa do site configurados. A posição na busca também depende de tempo e de outros fatores, e a gente explica tudo na conversa.
+- Preciso ter um domínio antes? Não. A gente ajuda a escolher, registrar e ligar o domínio ao site.
