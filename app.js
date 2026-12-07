@@ -349,31 +349,51 @@ new IntersectionObserver((e, o) => {
     .catch(() => { sobreGL = false; modoSobre(); agendar(); });   // sem 3D: ficam as fotos, sem prender a seção
 }, { rootMargin: "500px" }).observe(crachasEl);
 
+// o filme da Luxo anda com a rolagem da página: começa quando o quadro entra na tela e termina quando ele sai.
+// arrastar o quadro ou a régua também move o filme (até a próxima rolagem). No celular vai um quadro sim, outro não.
 function demoFilme() {
   const caixa = $(".demo-filme"), tela = $("[data-filme]"), ctx = tela.getContext("2d"), regua = $("[data-filme-regua]");
-  const N = 30, imgs = [];
-  let carregadas = 0, atualQ = 0;
-  const desenhar = (i) => { atualQ = i; const im = imgs[i]; if (im?.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, tela.width, tela.height); };
+  const painel = $("[data-painel=filme]"), grade = $(".cap-grade"), TOTAL = 90, PULO = celular ? 2 : 1, N = Math.ceil(TOTAL / PULO);
+  const imgs = [];
+  let atual = 0, alvo = 0, desenhado = -1, anim = 0;
+  regua.max = N - 1;
+  function desenhar(i) {
+    // usa o quadro pedido ou, enquanto ele carrega, o mais perto que já chegou
+    for (let d = 0; d < N; d++) for (const j of [i - d, i + d]) {
+      const im = imgs[j];
+      if (im?.complete && im.naturalWidth) { if (j !== desenhado) { ctx.drawImage(im, 0, 0, tela.width, tela.height); desenhado = j; } return; }
+    }
+  }
   for (let i = 0; i < N; i++) {
     const im = new Image(); im.decoding = "async";
-    im.onload = () => { if (++carregadas === N) { caixa.classList.add("pronto"); desenhar(atualQ); if (!reduzido) tocar(); } };
-    im.src = `assets/demo/filme/${String(i).padStart(2, "0")}.webp`; imgs.push(im);
+    im.onload = () => { if (i === 0) caixa.classList.add("pronto"); desenhado = -1; desenhar(Math.round(atual)); };
+    im.src = `assets/demo/filme/${String(i * PULO).padStart(2, "0")}.webp`; imgs.push(im);
   }
-  regua.addEventListener("input", () => { parar(); desenhar(+regua.value); });
-  let arr = null, anim = 0;
-  caixa.addEventListener("pointerdown", (e) => { parar(); arr = { x: e.clientX, q: atualQ }; caixa.setPointerCapture(e.pointerId); });
-  caixa.addEventListener("pointermove", (e) => {
-    if (!arr) return;
-    const q = lim(Math.round(arr.q + ((e.clientX - arr.x) / caixa.clientWidth) * N), 0, N - 1);
-    regua.value = q; desenhar(q);
-  });
+  // segue o alvo com uma mola leve, para o filme deslizar em vez de pular de quadro em quadro
+  function seguir() {
+    atual += (alvo - atual) * 0.2;
+    if (Math.abs(alvo - atual) < 0.02) atual = alvo;
+    const q = Math.round(atual); regua.value = q; desenhar(q);
+    anim = atual !== alvo ? requestAnimationFrame(seguir) : 0;
+  }
+  const ir = (q, ja = false) => { alvo = lim(q, 0, N - 1); if (ja) atual = alvo; if (!anim) anim = requestAnimationFrame(seguir); };
+  function pelaRolagem() {
+    if (reduzido || painel.hidden) return;
+    // mede pela grade inteira: no computador o quadro gruda na tela por um trecho e, medido por ele, o filme pararia
+    const r = grade.getBoundingClientRect(), H = innerHeight;
+    if (r.bottom < -H || r.top > H * 2) return;
+    ir(faixa(H * 0.85 - r.top, 0, H * 0.3 + r.height) * (N - 1));
+  }
+  addEventListener("scroll", pelaRolagem, { passive: true });
+  addEventListener("resize", pelaRolagem);
+  new MutationObserver(pelaRolagem).observe(painel, { attributes: true, attributeFilter: ["hidden"] });
+  pelaRolagem();
+  regua.addEventListener("input", () => ir(+regua.value, true));
+  let arr = null;
+  caixa.addEventListener("pointerdown", (e) => { arr = { x: e.clientX, q: alvo }; caixa.setPointerCapture(e.pointerId); });
+  caixa.addEventListener("pointermove", (e) => { if (arr) ir(arr.q + ((e.clientX - arr.x) / caixa.clientWidth) * N); });
   caixa.addEventListener("pointerup", () => (arr = null));
-  function tocar() { // passa o filme uma vez, devagar, para mostrar que mexe
-    const t0 = performance.now(), ms = 3400;
-    const passo = (t) => { const k = Math.min(1, (t - t0) / ms); const q = Math.round(suave(k) * (N - 1)); regua.value = q; desenhar(q); if (k < 1) anim = requestAnimationFrame(passo); };
-    anim = requestAnimationFrame(passo);
-  }
-  function parar() { cancelAnimationFrame(anim); }
+  caixa.addEventListener("pointercancel", () => (arr = null));
 }
 function demoCaixa() {
   const el = $("[data-caixa]");
