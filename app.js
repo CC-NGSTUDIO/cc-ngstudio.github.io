@@ -151,16 +151,16 @@ agendar();
 
 /* ---------- 4. Trabalhos: anel 3D ---------- */
 const TRABALHOS = [
-  { id: "melitta-conceito", nome: "Melitta, página de vendas", tipo: "Conceito não oficial", url: "https://cc-ngstudio.github.io/melitta-conceito/",
+  { id: "melitta-conceito", nome: "Melitta, página de vendas", tipo: "Conceito não oficial", url: "https://ngstudio.cc/melitta-conceito/",
     desc: "Estudo de página de vendas com a caixa de café em 3D, loja e carrinho de demonstração. Feito pela NG, sem vínculo com a Melitta.",
     tags: ["Produto em 3D", "Loja e carrinho", "Palavra gigante por capítulo"] },
-  { id: "luxo-interiores", nome: "Luxo Interiores", tipo: "Projeto conceitual", url: "https://cc-ngstudio.github.io/luxo-interiores/",
+  { id: "luxo-interiores", nome: "Luxo Interiores", tipo: "Projeto conceitual", url: "https://ngstudio.cc/luxo-interiores/",
     desc: "Estúdio de interiores. Um filme atravessa a porta pivotante enquanto a pessoa rola. Identidade visual de Matilde Mestre.",
     tags: ["Vídeo na rolagem", "Imagens com IA", "Formulário no WhatsApp"] },
-  { id: "bibas-sorveteria", nome: "Biba's Sorveteria", tipo: "Projeto conceitual", url: "https://cc-ngstudio.github.io/bibas-sorveteria/",
+  { id: "bibas-sorveteria", nome: "Biba's Sorveteria", tipo: "Projeto conceitual", url: "https://ngstudio.cc/bibas-sorveteria/",
     desc: "Sorveteria artesanal com tema claro, mascotes da marca e faixas que correm entre as seções. Identidade visual de Matilde Mestre.",
     tags: ["Mascotes", "Faixas animadas", "Vídeo na rolagem"] },
-  { id: "ferraritech", nome: "Ferraritech", tipo: "Projeto conceitual", url: "https://cc-ngstudio.github.io/ferraritech/",
+  { id: "ferraritech", nome: "Ferraritech", tipo: "Projeto conceitual", url: "https://ngstudio.cc/ferraritech/",
     desc: "Assistência técnica de fogões com layout técnico, linha do tempo e um formulário em forma de ordem de serviço. Identidade visual de Matilde Mestre.",
     tags: ["Ordem de serviço", "Linha do tempo", "Vídeo na rolagem"] },
   { id: "matilde-mestre", nome: "Matilde Mestre", tipo: "No ar", real: true, url: "https://matildemestre.cc/",
