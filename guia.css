@@ -1,0 +1,59 @@
+/* NG Studio · páginas de guia (conteúdo para busca). Usa as variáveis e componentes do estilo.css. */
+.guia { background: var(--nevoa); }
+.guia-capa { background: var(--violeta); color: var(--branco); padding: clamp(120px, 18vh, 170px) var(--pad) clamp(56px, 8vh, 84px); display: grid; gap: 18px; }
+.guia-capa h1 { font-size: clamp(32px, 5.2vw, 72px); line-height: 1.04; max-width: 18ch; }
+.guia-migalha { font-size: 14px; color: var(--suave-violeta); display: flex; flex-wrap: wrap; gap: 8px; }
+.guia-migalha a { color: var(--branco); display: inline-flex; align-items: center; min-height: 44px; margin: -11px 0; }
+.guia-chapeu { font: 400 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--suave-violeta); margin-top: 18px; }
+.guia-lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; max-width: 60ch; }
+.guia-data { font-size: 14px; color: var(--suave-violeta); }
+
+.guia-texto { color: var(--carvao); padding: clamp(48px, 8vh, 80px) var(--pad); max-width: calc(760px + 2 * var(--pad)); margin: 0 auto; }
+.guia-texto h2 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; margin: 56px 0 16px; }
+.guia-texto h2:first-child { margin-top: 0; }
+.guia-texto h3 { font-size: 18px; line-height: 1.3; margin-bottom: 8px; }
+.guia-texto p, .guia-texto li { font-size: 18px; line-height: 1.7; }
+.guia-texto p + p { margin-top: 14px; }
+.guia-texto ul, .guia-texto ol { padding-left: 1.2em; display: grid; gap: 10px; margin: 14px 0 0; }
+.guia-texto li::marker { color: var(--violeta); font-weight: 600; }
+.guia-texto a { color: var(--violeta); font-weight: 500; }
+.guia-nota { font-size: 14.5px !important; color: var(--suave-claro); margin-top: 12px; }
+
+.guia-tabela { overflow-x: auto; margin-top: 20px; border-radius: var(--r-m); border: 1px solid rgb(17 16 17 / .12); background: var(--branco); }
+.guia-tabela:focus-visible { outline: 2px solid var(--violeta); }
+.guia-tabela table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 16px; }
+.guia-tabela caption { text-align: left; padding: 16px 18px 4px; font: 700 15px/1.3 var(--titulo); }
+.guia-tabela th, .guia-tabela td { text-align: left; padding: 13px 18px; border-top: 1px solid rgb(17 16 17 / .08); vertical-align: top; }
+.guia-tabela thead th { border-top: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave-claro); font-weight: 600; }
+.guia-tabela tbody th { font-weight: 600; }
+.guia-tabela td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.guia-cartoes { list-style: none; padding: 0 !important; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px !important; }
+.guia-cartoes li { background: var(--branco); border-radius: var(--r-m); padding: 22px; border: 1px solid rgb(17 16 17 / .08); }
+.guia-cartoes p { font-size: 16px !important; color: var(--suave-claro); }
+
+.guia-faq { margin-top: 8px; }
+.guia .pergunta { border-color: rgb(17 16 17 / .14); }
+.guia .pergunta p { color: var(--suave-claro); font-size: 17px; }
+
+.guia-trabalhos { background: var(--carvao); color: var(--branco); padding: clamp(56px, 9vh, 96px) var(--pad); }
+.guia-trabalhos h2, .guia-rel h2 { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.1; }
+.guia-trabalhos ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.guia-trabalhos a { display: grid; gap: 4px; text-decoration: none; }
+.guia-trabalhos img { border-radius: var(--r-p); aspect-ratio: 16 / 10; object-fit: cover; width: 100%; margin-bottom: 8px; transition: transform .3s var(--ease); }
+.guia-trabalhos a:hover img { transform: scale(1.02); }
+.guia-trab-nome { font: 700 16px/1.3 var(--titulo); }
+.guia-trab-rot { font-size: 14px; color: var(--suave-escuro); }
+.guia-trabalhos .guia-nota { color: var(--suave-escuro); margin-top: 20px; }
+
+.guia-cta { background: var(--violeta); color: var(--branco); padding: clamp(56px, 9vh, 96px) var(--pad); display: grid; gap: 16px; justify-items: start; }
+.guia-cta h2 { font-size: clamp(26px, 3.4vw, 48px); line-height: 1.08; max-width: 20ch; }
+.guia-cta p { color: var(--suave-violeta); font-size: 18px; margin-bottom: 8px; }
+
+.guia-rel { color: var(--carvao); padding: clamp(48px, 8vh, 80px) var(--pad); }
+.guia-rel ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 4px; }
+.guia-rel a { display: inline-flex; min-height: 44px; align-items: center; font: 700 clamp(17px, 1.6vw, 22px)/1.3 var(--titulo); color: var(--carvao); text-decoration-color: rgb(83 33 193 / .5); }
+.guia-rel a:hover { color: var(--violeta); }
+
+@media (prefers-reduced-motion: reduce) { .guia-trabalhos img { transition: none; } }
+.guia .topo.rolou { background: rgb(17 16 17 / .86); }
