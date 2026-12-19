@@ -404,10 +404,10 @@ legend { font-weight: 500; margin-bottom: 10px; font-size: 15px; }
 
 /* ---------- Visor (site ao vivo) ---------- */
 .visor { width: min(1280px, 94vw); height: min(860px, 88vh); padding: 0; border: 0; border-radius: 22px; background: var(--carvao-2); color: var(--branco); overflow: hidden; overscroll-behavior: contain; box-shadow: 0 60px 120px -30px rgb(0 0 0 / .9); }
-.visor[open] { display: grid; grid-template-rows: 56px 1fr; }
+.visor[open] { display: grid; grid-template-rows: 56px 1fr; grid-template-columns: minmax(0, 1fr); }
 .visor::backdrop { background: rgb(17 16 17 / .7); backdrop-filter: blur(6px); }
 .visor-barra { display: flex; align-items: center; gap: 16px; padding: 0 8px 0 22px; border-bottom: 1px solid rgb(255 255 255 / .08); }
-.visor-barra p { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.visor-barra p { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .visor-fechar { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .08); display: grid; place-items: center; transition: background-color .18s ease-out; }
 .visor-fechar:hover { background: rgb(255 255 255 / .16); }
 .visor-fechar svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
