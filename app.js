@@ -151,6 +151,9 @@ agendar();
 
 /* ---------- 4. Trabalhos: anel 3D ---------- */
 const TRABALHOS = [
+  { id: "natal-conceito", nome: "Natal no estilo Noel", tipo: "Projeto conceitual", url: "https://ngstudio.cc/natal-conceito/",
+    desc: "Site que conta a história do Natal. Um Noel de moletom, criado com IA, gira na rolagem, e no fim há uma árvore de Natal acesa e a contagem até o dia 25.",
+    tags: ["Personagem 3D com IA", "Vídeo na rolagem", "Contagem ao vivo"] },
   { id: "melitta-conceito", nome: "Melitta, página de vendas", tipo: "Conceito não oficial", url: "https://ngstudio.cc/melitta-conceito/",
     desc: "Estudo de página de vendas com a caixa de café em 3D, loja e carrinho de demonstração. Feito pela NG, sem vínculo com a Melitta.",
     tags: ["Produto em 3D", "Loja e carrinho", "Palavra gigante por capítulo"] },
