@@ -152,7 +152,7 @@ agendar();
 /* ---------- 4. Trabalhos: anel 3D ---------- */
 const TRABALHOS = [
   { id: "koenigsegg-conceito", nome: "Koenigsegg em movimento", tipo: "Conceito não oficial", url: "https://ngstudio.cc/koenigsegg-conceito/",
-    desc: "Seis carros da Koenigsegg em 3D. A pessoa troca de modelo pelo câmbio, segue o carro por um túnel de luz até o salão e abre a página de cada um. Feito pela NG, sem vínculo com a marca.",
+    desc: "Seis carros da Koenigsegg em 3D. A pessoa troca de modelo pelo câmbio, segue o carro por um túnel de luz até o salão, gira a câmera e abre a página de cada um. Feito pela NG, sem vínculo com a marca.",
     tags: ["Carros em 3D", "Percurso na rolagem", "Página por modelo"] },
   { id: "natal-conceito", nome: "Natal no estilo Noel", tipo: "Projeto conceitual", url: "https://ngstudio.cc/natal-conceito/",
     desc: "Site que conta a história do Natal. Um Noel de moletom, criado com IA, gira na rolagem, e no fim há uma árvore de Natal acesa e a contagem até o dia 25.",
@@ -187,7 +187,7 @@ anel.innerHTML = TRABALHOS.map((t, i) => `
     <button class="tela" type="button" tabindex="-1">
       <span class="janela-barra"><i></i><i></i><i></i><span translate="no">${t.url.replace(/^https:\/\//, "").replace(/\/$/, "")}</span></span>
       <img src="assets/trabalhos/${t.id}-640.webp" srcset="assets/trabalhos/${t.id}-640.webp 640w, assets/trabalhos/${t.id}-1200.webp 1200w"
-        sizes="(max-width: 560px) 78vw, 600px" width="1200" height="750" alt="Página inicial do site ${t.nome}" loading="lazy" decoding="async" draggable="false">
+        sizes="(max-width: 560px) 78vw, 600px" width="1200" height="750" alt="Tela do site ${t.nome}" loading="lazy" decoding="async" draggable="false">
     </button>
   </li>`).join("");
 const itens = $$(".anel-item", anel);
