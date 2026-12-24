@@ -187,7 +187,7 @@ anel.innerHTML = TRABALHOS.map((t, i) => `
     <button class="tela" type="button" tabindex="-1">
       <span class="janela-barra"><i></i><i></i><i></i><span translate="no">${t.url.replace(/^https:\/\//, "").replace(/\/$/, "")}</span></span>
       <img src="assets/trabalhos/${t.id}-640.webp" srcset="assets/trabalhos/${t.id}-640.webp 640w, assets/trabalhos/${t.id}-1200.webp 1200w"
-        sizes="(max-width: 560px) 78vw, 600px" width="1200" height="750" alt="Tela do site ${t.nome}" loading="lazy" decoding="async" draggable="false">
+        sizes="(max-width: 560px) 78vw, 600px" width="1200" height="750" alt="Imagem do site ${t.nome}" loading="lazy" decoding="async" draggable="false">
     </button>
   </li>`).join("");
 const itens = $$(".anel-item", anel);
