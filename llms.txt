@@ -9,6 +9,7 @@
 
 ## Trabalhos publicados
 - [Melitta, página de vendas (conceito não oficial, sem vínculo com a marca)](https://ngstudio.cc/melitta-conceito/)
+- [Koenigsegg em movimento, carros em 3D (conceito não oficial, sem vínculo com a marca)](https://ngstudio.cc/koenigsegg-conceito/)
 - [Luxo Interiores (projeto conceitual)](https://ngstudio.cc/luxo-interiores/)
 - [Biba's Sorveteria (projeto conceitual)](https://ngstudio.cc/bibas-sorveteria/)
 - [Ferraritech (projeto conceitual)](https://ngstudio.cc/ferraritech/)

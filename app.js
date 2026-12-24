@@ -151,6 +151,9 @@ agendar();
 
 /* ---------- 4. Trabalhos: anel 3D ---------- */
 const TRABALHOS = [
+  { id: "koenigsegg-conceito", nome: "Koenigsegg em movimento", tipo: "Conceito não oficial", url: "https://ngstudio.cc/koenigsegg-conceito/",
+    desc: "Seis carros da Koenigsegg em 3D. A pessoa troca de modelo pelo câmbio, segue o carro por um túnel de luz até o salão e abre a página de cada um. Feito pela NG, sem vínculo com a marca.",
+    tags: ["Carros em 3D", "Percurso na rolagem", "Página por modelo"] },
   { id: "natal-conceito", nome: "Natal no estilo Noel", tipo: "Projeto conceitual", url: "https://ngstudio.cc/natal-conceito/",
     desc: "Site que conta a história do Natal. Um Noel de moletom, criado com IA, gira na rolagem, e no fim há uma árvore de Natal acesa e a contagem até o dia 25.",
     tags: ["Personagem 3D com IA", "Vídeo na rolagem", "Contagem ao vivo"] },
