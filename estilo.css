@@ -49,7 +49,7 @@ section, [id] { scroll-margin-top: 92px; }
 /* ---------- Botão de ícone + texto no hover (padrão NG) ---------- */
 .botao {
   --alt: 58px; --ic: 42px;
-  position: relative; display: inline-flex; align-items: center; width: 290px; height: var(--alt);
+  position: relative; display: inline-flex; align-items: center; height: var(--alt); padding: 0 calc(var(--ic) + 22px) 0 24px; /* a largura sai do texto: nunca corta */
   border-radius: 999px; border: 0; background: var(--violeta); color: var(--branco); text-decoration: none;
   overflow: hidden; isolation: isolate;
   box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, 0 10px 24px -12px rgb(0 0 0 / .55);
@@ -64,22 +64,27 @@ section, [id] { scroll-margin-top: 92px; }
 }
 .botao-ng svg { width: 58%; height: auto; margin-left: 2px; } /* o N pesa à esquerda: compensação ótica */
 .botao-txt {
-  position: absolute; left: 26px; right: calc(var(--ic) + 20px); white-space: nowrap; font-weight: 500; font-size: 15px;
+  white-space: nowrap; font-weight: 500; font-size: 15px;
   opacity: 0; transform: translateX(-12px); transition: opacity .35s ease-out, transform .6s var(--ease);
 }
 .botao:hover .botao-ng, .botao:focus-visible .botao-ng { left: calc(100% - var(--alt) / 2); transform: translate(-50%, -50%) rotate(-8deg); }
 .botao:hover .botao-txt, .botao:focus-visible .botao-txt { opacity: 1; transform: none; transition-delay: .08s; }
-.botao--mini { --alt: 46px; --ic: 34px; width: 222px; }
-.botao--mini .botao-txt { left: 20px; font-size: 14px; }
+.botao--mini { --alt: 46px; --ic: 34px; padding-left: 20px; }
+.botao--mini .botao-ng { left: calc(100% - var(--alt) / 2); } /* o do topo fica sempre aberto */
+.botao--mini .botao-txt { font-size: 14px; opacity: 1; transform: none; }
 .botao--claro { background: var(--branco); color: var(--carvao); box-shadow: 0 10px 30px -14px rgb(0 0 0 / .6); }
 .botao--claro:hover { background: #fff; }
 .botao--claro .botao-ng { background: var(--violeta); color: var(--branco); }
 .botao--cheio { width: 100%; }
 @media (hover: none) {
-  .botao { width: auto; min-width: 0; padding: 0 calc(var(--ic) + 22px) 0 24px; }
   .botao .botao-ng { left: calc(100% - var(--alt) / 2); }
-  .botao .botao-txt { position: static; opacity: 1; transform: none; }
-  .botao--cheio { width: 100%; }
+  .botao .botao-txt { opacity: 1; transform: none; }
+}
+@media (max-width: 374px) {
+  .botao:not(.botao--mini) { --ic: 34px; padding: 0 52px 0 18px; }
+  .botao:not(.botao--mini) .botao-txt { font-size: 13px; }
+  .conversa .botao { padding-left: 12px; }
+  .conversa .botao .botao-txt { font-size: 12.5px; }
 }
 
 .botao-sec {
@@ -414,7 +419,7 @@ legend { font-weight: 500; margin-bottom: 10px; font-size: 15px; }
 .visor iframe { width: 100%; height: 100%; border: 0; background: #fff; }
 
 /* ---------- Tablet e celular ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .topo-nav { display: none; }
   .topo { grid-template-columns: 1fr auto; }
 }
