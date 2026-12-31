@@ -66,7 +66,7 @@
       mostrado = Math.min(meta, mostrado + Math.max(0.5, (meta - mostrado) * 0.08));
       barra.style.transform = `scaleX(${mostrado / 100})`;
       num.textContent = `${Math.floor(mostrado)}%`;
-      if (mostrado >= 100 && agora > MIN) setTimeout(sair, 120);
+      if (mostrado >= 100 && agora > MIN && (d.espera === undefined || d.fim)) setTimeout(sair, 120);
       else requestAnimationFrame(passo);
     };
     requestAnimationFrame(passo);

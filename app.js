@@ -30,9 +30,10 @@ function corDoTopo() {
   topo.classList.toggle("rolou", scrollY > 30);
 }
 
-/* ---------- 1. Hero: cortina + NG em 3D (carrega depois da primeira pintura) ---------- */
+/* ---------- 1. Hero: cortina 3D + mascote (carrega depois da primeira pintura) ---------- */
 const hero = $("#topo");
-const heroTexto = $(".hero-texto"), heroDica = $(".hero-dica");
+const heroTexto = $(".hero-texto"), heroDica = $(".hero-dica"), heroMascote = $(".hero-mascote");
+new ResizeObserver(() => heroMascote.style.setProperty("--titulo-topo", `${heroTexto.offsetTop}px`)).observe(heroTexto);
 let gl = null;
 function temWebGL() {
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; }
@@ -41,8 +42,8 @@ function carregar3D() { return import(`./js/ng3d.js?v=${V}`); }
 function ligarHero() {
   if (!temWebGL()) return;
   carregar3D().then(({ iniciarHero }) => {
-    gl = iniciarHero($("[data-gl]"), { svgUrl: "assets/marca/ng.svg", celular, reduzido });
-    gl.pronto.then(() => { document.documentElement.classList.add("gl-ok"); agendar(); });
+    gl = iniciarHero($("[data-gl]"), { celular, reduzido });
+    document.documentElement.classList.add("gl-ok"); agendar();
     new IntersectionObserver((e) => gl.ligar(e[0].isIntersecting)).observe(hero);
     document.addEventListener("visibilitychange", () => gl.ligar(!document.hidden && hero.getBoundingClientRect().bottom > 0));
   }).catch(() => {});
@@ -135,6 +136,7 @@ function quadro() {
   if (hr.bottom > 0) {
     const p = reduzido ? 0 : faixa(-hr.top, 0, hAlt - H);
     gl?.progresso(p);
+    if (!reduzido) { const k = faixa(p, 0.3, 0.95); heroMascote.style.setProperty("--meio", (k * k * (3 - 2 * k)).toFixed(4)); }
     heroTexto.style.opacity = (1 - faixa(p, 0.05, 0.45)).toFixed(3);
     heroTexto.style.transform = `translateY(${(-p * 60).toFixed(1)}px)`;
     heroDica.style.opacity = (1 - faixa(p, 0, 0.15)).toFixed(3);
