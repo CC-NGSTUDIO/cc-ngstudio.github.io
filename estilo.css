@@ -373,6 +373,7 @@ legend { font-weight: 500; margin-bottom: 10px; font-size: 15px; }
 .contato-texto p { color: var(--suave-violeta); font-size: 18px; }
 .contato-direto { list-style: none; margin: 8px 0 0; padding: 0; font-weight: 500; }
 .contato-direto a { display: inline-block; padding: 10px 0; }
+.contato-mascote { justify-self: end; width: auto; height: clamp(300px, 27vw, 390px); margin-top: 4px; }
 .form { background: var(--carvao); border-radius: var(--r-g); padding: 28px; display: grid; gap: 18px; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .7); }
 .campo { display: grid; gap: 8px; }
 .campo > label, .campo > legend { font-size: 15px; font-weight: 500; }
@@ -438,6 +439,8 @@ legend { font-weight: 500; margin-bottom: 10px; font-size: 15px; }
   .passo p { font-size: 14.5px; }
   .criacao-barra { max-width: none; }
   .cap-grade, .duvidas, .contato { grid-template-columns: 1fr; }
+  .contato { row-gap: 0; }
+  .contato-mascote { justify-self: center; height: 250px; margin-bottom: -10px; position: relative; z-index: 1; pointer-events: none; }  /* em pé na borda do formulário */
   .cap-lista { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; scroll-padding: 0 var(--pad); }
   .cap-lista::-webkit-scrollbar { display: none; }
   .cap-lista button { padding: 12px 16px; border-radius: 999px; border-color: rgb(255 255 255 / .16); }
